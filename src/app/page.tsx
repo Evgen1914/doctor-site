@@ -3,7 +3,6 @@ import Image from "next/image";
 import {
   Video,
   Baby,
-  FileText,
   MapPin,
   ShieldCheck,
   CalendarCheck,
@@ -26,11 +25,6 @@ const services = [
     icon: Baby,
     title: "Ведение беременности онлайн",
     description: "Сопровождение беременности с контролем анализов и скринингов.",
-  },
-  {
-    icon: FileText,
-    title: "Расшифровка анализов и УЗИ",
-    description: "Профессиональная интерпретация результатов с рекомендациями.",
   },
   {
     icon: MapPin,
@@ -143,7 +137,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <li key={service.title} className="list-none">
                 <div className="relative h-full rounded-2xl border border-border/60 p-2">

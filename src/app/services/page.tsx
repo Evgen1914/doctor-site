@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import {
   Video,
   MessageSquare,
-  FileText,
   Baby,
   Pill,
   ClipboardCheck,
@@ -22,7 +21,7 @@ import { TelegramIcon } from "@/components/social-icons";
 export const metadata: Metadata = {
   title: "Услуги — Налбандян Рипсиме Асатуровна",
   description:
-    "Онлайн-консультации гинеколога и очный приём в Москве. Первичная консультация, ведение беременности онлайн, расшифровка анализов, кольпоскопия и другое.",
+    "Онлайн-консультации гинеколога и очный приём в Москве. Первичная консультация, ведение беременности онлайн, подбор контрацепции, кольпоскопия и другое.",
 };
 
 const onlineServices = [
@@ -39,13 +38,6 @@ const onlineServices = [
     description:
       "Контроль динамики, коррекция назначений, обсуждение результатов лечения.",
     price: "4 000 ₽",
-  },
-  {
-    icon: FileText,
-    title: "Расшифровка анализов и УЗИ",
-    description:
-      "Профессиональная интерпретация результатов анализов и обследований с рекомендациями.",
-    price: "2 000 ₽",
   },
   {
     icon: Baby,
