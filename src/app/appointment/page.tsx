@@ -183,28 +183,9 @@ export default function AppointmentPage() {
             />
           </div>
 
-          <div>
-            <label
-              htmlFor="phone"
-              className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground"
-            >
-              <Phone className="h-4 w-4 text-muted-foreground" />
-              Телефон
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              required
-              maxLength={30}
-              placeholder="+7 (___) ___-__-__"
-              className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-            />
-          </div>
-
           {/* Мессенджеры: на звонки и сообщения по номеру отвечают не все — просим конкретный аккаунт */}
           <fieldset className="rounded-xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
-            <legend className="px-1 text-sm font-medium text-foreground">
+            <legend className="px-1 text-sm font-semibold text-foreground">
               Куда вам написать?
             </legend>
             <p className="mb-4 text-xs text-muted-foreground">
@@ -249,6 +230,25 @@ export default function AppointmentPage() {
               </div>
             </div>
           </fieldset>
+
+          <div>
+            <label
+              htmlFor="phone"
+              className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground"
+            >
+              <Phone className="h-4 w-4 text-muted-foreground" />
+              Телефон для звонка
+              <span className="text-xs text-muted-foreground">(необязательно)</span>
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              maxLength={30}
+              placeholder="+7 (___) ___-__-__"
+              className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            />
+          </div>
 
           <div>
             <label

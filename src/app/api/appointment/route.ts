@@ -51,9 +51,9 @@ export async function POST(request: NextRequest) {
   const time = (data.time ?? "").trim();
   const service = (data.service ?? "").trim();
 
-  if (!name || !phone) {
+  if (!name) {
     return NextResponse.json(
-      { error: "Укажите имя и телефон" },
+      { error: "Укажите имя" },
       { status: 400 }
     );
   }
@@ -80,7 +80,6 @@ export async function POST(request: NextRequest) {
     "🔔 <b>Новая заявка с сайта</b>",
     "",
     `👤 <b>Имя:</b> ${escapeHtml(name)}`,
-    `📞 <b>Телефон:</b> ${escapeHtml(phone)}`,
   ];
   if (whatsapp) {
     const link = whatsappLink(whatsapp);
@@ -90,6 +89,7 @@ export async function POST(request: NextRequest) {
     const link = telegramLink(telegram);
     lines.push(`✈️ <b>Telegram:</b> ${escapeHtml(telegram)}${link ? ` — <a href="${link}">написать</a>` : ""}`);
   }
+  if (phone) lines.push(`📞 <b>Телефон для звонка:</b> ${escapeHtml(phone)}`);
   if (service) lines.push(`💉 <b>Услуга:</b> ${escapeHtml(service)}`);
   if (time) lines.push(`🕒 <b>Удобное время:</b> ${escapeHtml(time)}`);
 
