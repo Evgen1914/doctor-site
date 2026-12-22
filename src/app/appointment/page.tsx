@@ -12,7 +12,7 @@ import {
   ArrowLeft,
   Loader2,
 } from "lucide-react";
-import { TelegramIcon, social } from "@/components/social-icons";
+import { TelegramIcon, WhatsAppIcon, social } from "@/components/social-icons";
 
 const serviceGroups = [
   {
@@ -53,9 +53,17 @@ export default function AppointmentPage() {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
+    // хотя бы один мессенджер: на звонки с незнакомых номеров отвечают не все
+    if (!String(formData.get("whatsapp") ?? "").trim() && !String(formData.get("telegram") ?? "").trim()) {
+      setError("Укажите WhatsApp или Telegram — так мы точно до вас достучимся");
+      setLoading(false);
+      return;
+    }
     const payload = {
       name: String(formData.get("name") ?? ""),
       phone: String(formData.get("phone") ?? ""),
+      whatsapp: String(formData.get("whatsapp") ?? ""),
+      telegram: String(formData.get("telegram") ?? ""),
       service: String(formData.get("service") ?? ""),
       time: String(formData.get("time") ?? ""),
     };
@@ -121,7 +129,7 @@ export default function AppointmentPage() {
           </h1>
           <p className="mt-3 text-muted-foreground">
             Быстрее всего — написать в Telegram. Или оставьте короткую заявку, и
-            я перезвоню.
+            я свяжусь с вами.
           </p>
         </div>
 
@@ -193,6 +201,54 @@ export default function AppointmentPage() {
               className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
             />
           </div>
+
+          {/* Мессенджеры: на звонки и сообщения по номеру отвечают не все — просим конкретный аккаунт */}
+          <fieldset className="rounded-xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+            <legend className="px-1 text-sm font-medium text-foreground">
+              Куда вам написать?
+            </legend>
+            <p className="mb-4 text-xs text-muted-foreground">
+              Укажите WhatsApp или Telegram, где вы точно увидите сообщение. Достаточно одного.
+            </p>
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="whatsapp"
+                  className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground"
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-muted-foreground" />
+                  WhatsApp
+                </label>
+                <input
+                  type="tel"
+                  id="whatsapp"
+                  name="whatsapp"
+                  maxLength={30}
+                  placeholder="Номер, привязанный к WhatsApp"
+                  className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="telegram"
+                  className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground"
+                >
+                  <TelegramIcon className="h-4 w-4 text-muted-foreground" />
+                  Telegram
+                </label>
+                <input
+                  type="text"
+                  id="telegram"
+                  name="telegram"
+                  maxLength={100}
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  placeholder="@ваш_ник или номер"
+                  className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </div>
+            </div>
+          </fieldset>
 
           <div>
             <label
@@ -288,7 +344,7 @@ export default function AppointmentPage() {
           </button>
 
           <p className="text-center text-xs text-muted-foreground">
-            Я перезвоню в рабочее время для подтверждения записи
+            Я напишу вам в мессенджер в рабочее время, чтобы подтвердить запись
           </p>
         </form>
       </div>

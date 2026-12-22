@@ -50,6 +50,7 @@ export default function PrivacyPage() {
           <ul className="list-disc space-y-1 pl-5">
             <li>фамилия, имя, отчество;</li>
             <li>номер телефона;</li>
+            <li>номер WhatsApp и (или) имя пользователя или номер в Telegram;</li>
             <li>адрес электронной почты;</li>
             <li>данные анкеты здоровья.</li>
           </ul>

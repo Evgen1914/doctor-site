@@ -12,6 +12,22 @@ function escapeHtml(str: string) {
     .replace(/>/g, "&gt;");
 }
 
+// Номер WhatsApp → ссылка wa.me (8XXX… и 9XX… приводим к 7XXX…)
+function whatsappLink(value: string) {
+  let digits = value.replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("8")) digits = "7" + digits.slice(1);
+  if (digits.length === 10 && digits.startsWith("9")) digits = "7" + digits;
+  return digits.length >= 10 ? `https://wa.me/${digits}` : null;
+}
+
+// @ник, ссылка t.me/… или номер телефона → ссылка t.me
+function telegramLink(value: string) {
+  const v = value.replace(/^(https?:\/\/)?(www\.)?(t\.me|telegram\.me)\//i, "").replace(/^@/, "").trim();
+  if (/^[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(v)) return `https://t.me/${v}`;
+  const link = whatsappLink(v);
+  return link ? link.replace("https://wa.me/", "https://t.me/+") : null;
+}
+
 export async function POST(request: NextRequest) {
   if (!RELAY_URL || !RELAY_SECRET) {
     console.error("Relay env vars are not configured");
@@ -21,7 +37,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let data: { name?: string; phone?: string; time?: string; service?: string };
+  let data: { name?: string; phone?: string; whatsapp?: string; telegram?: string; time?: string; service?: string };
   try {
     data = await request.json();
   } catch {
@@ -30,6 +46,8 @@ export async function POST(request: NextRequest) {
 
   const name = (data.name ?? "").trim();
   const phone = (data.phone ?? "").trim();
+  const whatsapp = (data.whatsapp ?? "").trim();
+  const telegram = (data.telegram ?? "").trim();
   const time = (data.time ?? "").trim();
   const service = (data.service ?? "").trim();
 
@@ -40,7 +58,21 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (name.length > 100 || phone.length > 30 || time.length > 100 || service.length > 100) {
+  if (!whatsapp && !telegram) {
+    return NextResponse.json(
+      { error: "Укажите WhatsApp или Telegram, чтобы мы могли вам написать" },
+      { status: 400 }
+    );
+  }
+
+  if (
+    name.length > 100 ||
+    phone.length > 30 ||
+    whatsapp.length > 30 ||
+    telegram.length > 100 ||
+    time.length > 100 ||
+    service.length > 100
+  ) {
     return NextResponse.json({ error: "Слишком длинные данные" }, { status: 400 });
   }
 
@@ -50,6 +82,14 @@ export async function POST(request: NextRequest) {
     `👤 <b>Имя:</b> ${escapeHtml(name)}`,
     `📞 <b>Телефон:</b> ${escapeHtml(phone)}`,
   ];
+  if (whatsapp) {
+    const link = whatsappLink(whatsapp);
+    lines.push(`🟢 <b>WhatsApp:</b> ${escapeHtml(whatsapp)}${link ? ` — <a href="${link}">написать</a>` : ""}`);
+  }
+  if (telegram) {
+    const link = telegramLink(telegram);
+    lines.push(`✈️ <b>Telegram:</b> ${escapeHtml(telegram)}${link ? ` — <a href="${link}">написать</a>` : ""}`);
+  }
   if (service) lines.push(`💉 <b>Услуга:</b> ${escapeHtml(service)}`);
   if (time) lines.push(`🕒 <b>Удобное время:</b> ${escapeHtml(time)}`);
 
